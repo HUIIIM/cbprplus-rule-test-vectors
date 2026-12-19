@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional CBPR+ rule-level test data. Not a live payment instruction. -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.02">
+  <AppHdr>
+    <Fr>
+      <FIId>
+        <FinInstnId>
+          <BICFI>EXMPUS33XXX</BICFI>
+        </FinInstnId>
+      </FIId>
+    </Fr>
+    <To>
+      <FIId>
+        <FinInstnId>
+          <BICFI>EXMPDEFFYYY</BICFI>
+        </FinInstnId>
+      </FIId>
+    </To>
+    <BizMsgIdr>EXMPMSG20261210011</BizMsgIdr>
+    <MsgDefIdr>pacs.008.001.08</MsgDefIdr>
+    <CreDt>2026-12-10T10:15:00-05:00</CreDt>
+  </AppHdr>
+</Document>
