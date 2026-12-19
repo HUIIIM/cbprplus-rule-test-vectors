@@ -1,0 +1,508 @@
+{
+  "artifact": "cbprplus-rule-test-vectors",
+  "version": "1.0.0+sr2025",
+  "version_handle": "cbprplus-rule-test-vectors/1.0.0+sr2025",
+  "author": "Jiahui Miao",
+  "governing_release": "Swift CBPR+ SR2025",
+  "scope": "All ten rules of the ten-rule set.",
+  "case_sha256_definition": "SHA-256 of sorted '<relative-path>\\0<file-sha256>\\n' records encoded as UTF-8.",
+  "limitations": [
+    "Rule-level vectors and a manifest-driven self-checker only; not Swift MyStandards, FINplus, or network validation.",
+    "No base XSD or proprietary usage-guideline validation was run for this release, and none is claimed.",
+    "The checker evaluates only the target rule named for each case; PASS does not mean the whole message is CBPR+ compliant.",
+    "SR2026 rule numbers found in secondary material are historical notes only; SR2025 rule names and texts govern.",
+    "The Rule 1 checker applies the lowercase UUID version-4 pattern given in the cited source material; an uppercase UUID is reported as not version 4 by this checker, with no claim about any particular network or agent.",
+    "The Rule 9 missing and empty EndToEndId cases also break the base pacs.008 structure (EndToEndId is mandatory, minimum length 1); they are included to pin the NOTPROVIDED convention, not claimed as usage-guideline-only failures.",
+    "The Rule 10 checker inspects leaf text values: extended characters are tolerated only inside name, postal address, (related) remittance and proxy e-mail contexts, and every other text value must stay inside the FIN X set. Attributes, code lists and element-specific patterns are not character-checked."
+  ],
+  "rules": [
+    {
+      "number": 1,
+      "name": "UETR mandatory and UUID version 4",
+      "rule_reference": "Usage-guideline cardinality restriction on PaymentIdentification/UETR",
+      "message_scope": [
+        "pacs.008",
+        "pacs.009",
+        "pain.001"
+      ],
+      "source_pointers": [
+        "ANZ ISO20022 Global CBPR+ Format Guide: https://www.anz.com/content/dam/anzcom/pdf/institutional/platform-resources/anz-transactive-global/anz-iso20022-global-cbpr-formats.pdf",
+        "Bank of America PACS.008 / MT103 Commercial Payments Formatting Guide: https://images.em.bankofamerica.com/GTS/ISO_20022/PACS008andMT103commercialpaymentsformattingguide.pdf"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Hybrid postal address: town and country mandatory, maximum two address lines",
+      "rule_reference": "CBPR_GracePeriod_Hybrid_FormalRule; CBPR_Town_Name_And_Country_FormalRule",
+      "message_scope": [
+        "pacs.008",
+        "pacs.009"
+      ],
+      "source_pointers": [
+        "Clearstream MyStandards-generated CBPRPlus pacs.009.001.08 ADV Usage Guideline (SR2025): https://www.clearstream.com/resource/blob/4151638/b65414d9c593db13d2b4435255bfe919/pacs-009-1-data.pdf",
+        "Swift ISO 20022 address-structuring guidance: https://www.swift.com/standards/iso-20022/iso-20022-faqs/swift-ai-address-structuring-model"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Agent identification exclusivity",
+      "rule_reference": "CBPR+ Agents Identification textual rules",
+      "message_scope": [
+        "pacs.008",
+        "pacs.009"
+      ],
+      "source_pointers": [
+        "Clearstream MyStandards-generated CBPRPlus pacs.009.001.08 ADV Usage Guideline, Principles 1: https://www.clearstream.com/resource/blob/4151638/b65414d9c593db13d2b4435255bfe919/pacs-009-1-data.pdf"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Business Application Header BIC consistency",
+      "rule_reference": "CBPR_From_To_Instructing_Instructed_Agent_BIC_1_FormalRule; CBPR_From_To_Instructing_Instructed_Agent_BIC_2_FormalRule",
+      "message_scope": [
+        "head.001 with pacs.008",
+        "head.001 with other CBPR+ messages"
+      ],
+      "source_pointers": [
+        "Clearstream MyStandards-generated CBPRPlus pacs.009.001.08 ADV Usage Guideline: https://www.clearstream.com/resource/blob/4151638/b65414d9c593db13d2b4435255bfe919/pacs-009-1-data.pdf"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Charge bearer restricted to DEBT, CRED or SHAR",
+      "rule_reference": "CBPR+ usage-guideline code-list restriction on ChargeBearer",
+      "message_scope": [
+        "pacs.008",
+        "pacs.009",
+        "pain.001"
+      ],
+      "source_pointers": [
+        "Zuercher Kantonalbank Handbook CBPR+: https://www.zkb.ch/media/zkb/dokumente/sonstige/handbook-cbprplus.pdf",
+        "Practitioner CBPR+/SEPA rule comparison: https://tomcn.uk/news/2026-09-13-iso-20022-message-types-pain-001-pacs-008-guide"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "CRED requires charges information, including explicit zero",
+      "rule_reference": "CBPR_CRED_FormalRule",
+      "message_scope": [
+        "pacs.008",
+        "pacs.009 charges rules"
+      ],
+      "source_pointers": [
+        "Swift CBPRPlus SR2025 (Combined), Version SR2025, Status Final, read directly in MyStandards on 2026-12-03; rule name and formal expression verified. SR2026 sheet number R26 is a historical note only because SR2026 was postponed and Swift's published SR2025 guideline displays rule names, not that number."
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Structured and unstructured remittance information are mutually exclusive",
+      "rule_reference": "CBPR_Remittance_Mutually_Exclusive_FormalRule; related CBPR_Related_Remit_Info_Remit_Info_Mutually_Exclusive_FormalRule",
+      "message_scope": [
+        "pacs.008",
+        "pain.001"
+      ],
+      "source_pointers": [
+        "Swift CBPRPlus SR2025 (Combined), Version SR2025, Status Final, read directly in MyStandards on 2026-12-03: the remittance mutual-exclusion and related-remittance rules verified in pacs.008, and the pain.001 form found in Swift's SR2025 pain.001 guideline (either structured or unstructured remittance can be present, not both together; both may be absent). SR2026 sheet numbers R24/R12/R27 are historical notes only because SR2026 was postponed and Swift's published SR2025 guideline displays rule names, not those numbers."
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Single transaction per message (NbOfTxs = 1)",
+      "rule_reference": "CBPR+ usage-guideline principle: single transactions only are allowed",
+      "message_scope": [
+        "pacs.008",
+        "pacs.009"
+      ],
+      "source_pointers": [
+        "Clearstream MyStandards-generated CBPRPlus pacs.009.001.08 Internal Transfers Usage Guideline, Principles 2: https://www.clearstream.com/resource/blob/4151642/5977eb0a25415e0a6bc56c2911c1b6bf/pacs-009-3-data.pdf",
+        "Practitioner CBPR+ rule comparison (CBPR+ fixes NbOfTxs at 1 for pacs.008): https://tomcn.uk/news/2026-09-13-iso-20022-message-types-pain-001-pacs-008-guide"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "EndToEndId must be populated, NOTPROVIDED when the debtor gave none",
+      "rule_reference": "CBPR_EndToEndIdentification_TextualRule",
+      "message_scope": [
+        "pacs.008",
+        "pain.001"
+      ],
+      "source_pointers": [
+        "UBS ISO 20022 Formatting Guide pacs.008, section 1.7.3 (an EndToEnd Identification must always be used; if none is available, NOTPROVIDED shall be used): https://www.ubs.com/ch/en/bank-for-banks/offering/cash/iso20022/",
+        "Bank of America PACS.008 / MT103 Commercial Payments Formatting Guide (EndToEndId mandatory): https://images.em.bankofamerica.com/GTS/ISO_20022/PACS008andMT103commercialpaymentsformattingguide.pdf",
+        "SR2026 sheet number R29 is a historical note only; SR2025 rule names and texts govern."
+      ]
+    },
+    {
+      "number": 10,
+      "name": "FIN X character set, extended set only for names, addresses and remittance",
+      "rule_reference": "CBPR+ Character Set principle; CBPR_Character_Set_Usage_TextualRule",
+      "message_scope": [
+        "pacs.008",
+        "pacs.009",
+        "pain.001",
+        "camt"
+      ],
+      "source_pointers": [
+        "Clearstream MyStandards-generated CBPRPlus pacs.009.001.08 ADV Usage Guideline, Principles 3 (verbatim character-set text): https://www.clearstream.com/resource/blob/4151638/b65414d9c593db13d2b4435255bfe919/pacs-009-1-data.pdf"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "r01-positive-uetr-v4",
+      "rule": 1,
+      "expected": "PASS",
+      "files": [
+        "vectors/r01-positive-uetr-v4.xml"
+      ],
+      "target_failure": null,
+      "note": "",
+      "file_sha256": {
+        "vectors/r01-positive-uetr-v4.xml": "fde053e8a90a1f5cc0cec0844014763e45764cb0de8a886b003e45228bfcb0c4"
+      },
+      "case_sha256": "f926b21591251ac4c405d8d69d053808d264c7641bd8e8fe1a157f9a3be66716"
+    },
+    {
+      "id": "r01-negative-uetr-missing",
+      "rule": 1,
+      "expected": "FAIL",
+      "files": [
+        "vectors/r01-negative-uetr-missing.xml"
+      ],
+      "target_failure": "UETR_MISSING",
+      "note": "UETR is optional in the base message, so this isolates the usage-guideline cardinality restriction.",
+      "file_sha256": {
+        "vectors/r01-negative-uetr-missing.xml": "30f8786825cef83bd14b19e81dc92d703a7cf7026121b4c1e486dd8d5c0f83f8"
+      },
+      "case_sha256": "f1f101ab29f6ece9c8071c327a07e1e22dbd6e7b1257a31922a7a3aaddca1a52"
+    },
+    {
+      "id": "r01-negative-uetr-not-v4",
+      "rule": 1,
+      "expected": "FAIL",
+      "files": [
+        "vectors/r01-negative-uetr-not-v4.xml"
+      ],
+      "target_failure": "UETR_NOT_UUID_V4",
+      "note": "Version nibble changed from 4 to 1; all other data unchanged in substance.",
+      "file_sha256": {
+        "vectors/r01-negative-uetr-not-v4.xml": "4b847be5c57473ad2fb3da3eab8e9441cbb03b68cb61e1277198913d3fcab62b"
+      },
+      "case_sha256": "1ba3c6ea964a93b7f6b2cfd1731701c073f229f612bd5738e7d196119ae28a56"
+    },
+    {
+      "id": "r02-positive-hybrid-address",
+      "rule": 2,
+      "expected": "PASS",
+      "files": [
+        "vectors/r02-positive-hybrid-address.xml"
+      ],
+      "target_failure": null,
+      "note": "",
+      "file_sha256": {
+        "vectors/r02-positive-hybrid-address.xml": "1d297c00f5a5d29341a14dbdb1eb5f4b891cc900be20adbb5ba8f42eedaff1d1"
+      },
+      "case_sha256": "e1138f4dcc549f5a3418e40a4a571652853f4d4461109192b1631748076af054"
+    },
+    {
+      "id": "r02-negative-hybrid-no-town-country",
+      "rule": 2,
+      "expected": "FAIL",
+      "files": [
+        "vectors/r02-negative-hybrid-no-town-country.xml"
+      ],
+      "target_failure": "HYBRID_TOWN_COUNTRY_MISSING",
+      "note": "Both mandatory hybrid elements are absent: one target rule, two missing sub-elements; not claimed as a single-element mutation.",
+      "file_sha256": {
+        "vectors/r02-negative-hybrid-no-town-country.xml": "113473fa463bcc84b4fae71c4ea4252d1b7331ceb18ba8ef58b7133bc82cb673"
+      },
+      "case_sha256": "d2501f4eb36edca656a2808c5846851162b1bad6516e2bd3ebfaafa4771ed87e"
+    },
+    {
+      "id": "r02-negative-three-address-lines",
+      "rule": 2,
+      "expected": "FAIL",
+      "files": [
+        "vectors/r02-negative-three-address-lines.xml"
+      ],
+      "target_failure": "ADDRESS_LINE_LIMIT_EXCEEDED",
+      "note": "Town and country remain present; only the two-line ceiling is exceeded.",
+      "file_sha256": {
+        "vectors/r02-negative-three-address-lines.xml": "331fcf0ac27dbed1f0b25c243267efb2ea54ccc5e7eb15de72eb9b4d790f539d"
+      },
+      "case_sha256": "576ef152b6ce14602991e78d73ad4fac50f2643849569048cd5ff6375e97e220"
+    },
+    {
+      "id": "r03-positive-agent-bic-only",
+      "rule": 3,
+      "expected": "PASS",
+      "files": [
+        "vectors/r03-positive-agent-bic-only.xml"
+      ],
+      "target_failure": null,
+      "note": "",
+      "file_sha256": {
+        "vectors/r03-positive-agent-bic-only.xml": "c13b8d8311075f8d0f2536a429fccaf376ae2ac819df26055b5dc981a5aefd32"
+      },
+      "case_sha256": "01a03bc90a2b86ddbbc6e46a754259bf9a543c496fa5c88393c979cfb8823c87"
+    },
+    {
+      "id": "r03-negative-agent-bic-name-address",
+      "rule": 3,
+      "expected": "FAIL",
+      "files": [
+        "vectors/r03-negative-agent-bic-name-address.xml"
+      ],
+      "target_failure": "AGENT_BIC_WITH_NAME_OR_ADDRESS",
+      "note": "Debtor agent carries BICFI plus name and postal address; the address itself includes town and country to avoid a Rule 2 side failure.",
+      "file_sha256": {
+        "vectors/r03-negative-agent-bic-name-address.xml": "06c4c2b1a1149daf76c7381329970ab5d677a311f90469f1bd2ab107a7d65137"
+      },
+      "case_sha256": "20f5d0848c67792b84dc32c685c801dd444bf9676eaadc851c5563b3f3ecd56b"
+    },
+    {
+      "id": "r04-positive-bah-match",
+      "rule": 4,
+      "expected": "PASS",
+      "files": [
+        "vectors/r04-positive-bah-match-head.001.xml",
+        "vectors/r04-positive-bah-match-pacs.008.xml"
+      ],
+      "target_failure": null,
+      "note": "Cross-document case: header and body must be evaluated together. No CopyDuplicate element is present, so the To-match waiver does not apply.",
+      "file_sha256": {
+        "vectors/r04-positive-bah-match-head.001.xml": "89245461d2ecb85a512d86a2fb295b65118094fe5b89a53defb812956e1fb929",
+        "vectors/r04-positive-bah-match-pacs.008.xml": "bbb590623d93a88082bff34334e953584f4316b134bc0decc8f9708b35a57590"
+      },
+      "case_sha256": "9182acc94cd613cacab31a813308ac1756a4695096bb593bf59a64589fd6ce55"
+    },
+    {
+      "id": "r04-negative-bah-from-mismatch",
+      "rule": 4,
+      "expected": "FAIL",
+      "files": [
+        "vectors/r04-negative-bah-from-mismatch-head.001.xml",
+        "vectors/r04-negative-bah-from-mismatch-pacs.008.xml"
+      ],
+      "target_failure": "BAH_FROM_BIC_MISMATCH",
+      "note": "Cross-document case: header and body must be evaluated together. No CopyDuplicate element is present, so the To-match waiver does not apply.",
+      "file_sha256": {
+        "vectors/r04-negative-bah-from-mismatch-head.001.xml": "e1336e0be5d555b1aac5e747c2e4bd194404a1b37b407391bb0ba8efaed497ed",
+        "vectors/r04-negative-bah-from-mismatch-pacs.008.xml": "c8ff560926fe5d7dba84f31319f8a33b18b003850993fb06d2c78e5ea5097dae"
+      },
+      "case_sha256": "9768ee4091d74e2d1a9594d8e191a4cfb09fb5ffca428c9a65ed13e6bd804472"
+    },
+    {
+      "id": "r04-negative-bah-to-mismatch",
+      "rule": 4,
+      "expected": "FAIL",
+      "files": [
+        "vectors/r04-negative-bah-to-mismatch-head.001.xml",
+        "vectors/r04-negative-bah-to-mismatch-pacs.008.xml"
+      ],
+      "target_failure": "BAH_TO_BIC_MISMATCH",
+      "note": "Cross-document case: header and body must be evaluated together. No CopyDuplicate element is present, so the To-match waiver does not apply.",
+      "file_sha256": {
+        "vectors/r04-negative-bah-to-mismatch-head.001.xml": "2be35a74f2f1b74c14861b6039f8913a876ade3161c39de11b56197d70170953",
+        "vectors/r04-negative-bah-to-mismatch-pacs.008.xml": "4a3efd67224a00c9d4e3f18a56425aa8b80cbec3226044699dd39b550b437ccf"
+      },
+      "case_sha256": "91d23892c1ec873945298d6466753af792ce83d829aa34f82d7552efa34e9078"
+    },
+    {
+      "id": "r05-positive-charge-bearer-debt",
+      "rule": 5,
+      "expected": "PASS",
+      "files": [
+        "vectors/r05-positive-charge-bearer-debt.xml"
+      ],
+      "target_failure": null,
+      "note": "",
+      "file_sha256": {
+        "vectors/r05-positive-charge-bearer-debt.xml": "be86cbfc9ae8e676986753c3a1f3010c220bccd580934941f755d116214055cf"
+      },
+      "case_sha256": "18f7d9b233d27ca6b4c5439a624cf47d5687664ee3806c9598e80761f7b8102a"
+    },
+    {
+      "id": "r05-negative-charge-bearer-slev",
+      "rule": 5,
+      "expected": "FAIL",
+      "files": [
+        "vectors/r05-negative-charge-bearer-slev.xml"
+      ],
+      "target_failure": "CHARGE_BEARER_NOT_ALLOWED",
+      "note": "SLEV exists in the base code list but is outside the CBPR+ DEBT/CRED/SHAR set.",
+      "file_sha256": {
+        "vectors/r05-negative-charge-bearer-slev.xml": "7fe60e889e66e7f1a73fa6c2658bf775dcb17b53e5a487db508fadb3ba0ca25f"
+      },
+      "case_sha256": "9f67949823957b6f4054924fc02833ea0b1eb95daa0cd4a4654074d7cbfd7435"
+    },
+    {
+      "id": "r06-positive-cred-zero-charges",
+      "rule": 6,
+      "expected": "PASS",
+      "files": [
+        "vectors/r06-positive-cred-zero-charges.xml"
+      ],
+      "target_failure": null,
+      "note": "No deduction is represented explicitly as USD 0.00 with the charging agent identified.",
+      "file_sha256": {
+        "vectors/r06-positive-cred-zero-charges.xml": "ba0199414ac0746e6982dd99c6c48e21ed989a2af6f7d14b2e5a083a83d65655"
+      },
+      "case_sha256": "78924ebb83c31bd4732ba99cbf7399f104d38227d486ab0393c69ee5a2bfb740"
+    },
+    {
+      "id": "r06-negative-cred-no-charges",
+      "rule": 6,
+      "expected": "FAIL",
+      "files": [
+        "vectors/r06-negative-cred-no-charges.xml"
+      ],
+      "target_failure": "CRED_CHARGES_INFORMATION_MISSING",
+      "note": "Charge bearer is CRED and ChargesInformation is omitted entirely.",
+      "file_sha256": {
+        "vectors/r06-negative-cred-no-charges.xml": "14288f5e924d9138f7e27eda52023fe4e1b6690809f9ad26a2901eb079901e27"
+      },
+      "case_sha256": "314970b6256d76fc5268256e008b355b378dda1f2e87536ed50a2c80f49ff81e"
+    },
+    {
+      "id": "r07-positive-remittance-structured-only",
+      "rule": 7,
+      "expected": "PASS",
+      "files": [
+        "vectors/r07-positive-remittance-structured-only.xml"
+      ],
+      "target_failure": null,
+      "note": "Structured creditor reference (SCOR) only; no unstructured remittance.",
+      "file_sha256": {
+        "vectors/r07-positive-remittance-structured-only.xml": "0a07a5b4cf68b78ad7b9ad56a10854cde5aefa1f32f7e40070587e2a0d6c96d0"
+      },
+      "case_sha256": "c8f29590d7f56ca3fdc1579383d228b7d7d79e57b7d351ec7f0c933540b03b29"
+    },
+    {
+      "id": "r07-positive-remittance-unstructured-only",
+      "rule": 7,
+      "expected": "PASS",
+      "files": [
+        "vectors/r07-positive-remittance-unstructured-only.xml"
+      ],
+      "target_failure": null,
+      "note": "Unstructured remittance only; either form alone satisfies the rule, and both may also be absent.",
+      "file_sha256": {
+        "vectors/r07-positive-remittance-unstructured-only.xml": "1a63660d50e15525d7c9f62e179e33d39184cba3e7ee3a0b9bd826659a93de23"
+      },
+      "case_sha256": "bd692d75d7863505d9f901960dc0186b4349a302d6f7c8d4d0b42c344beba54b"
+    },
+    {
+      "id": "r07-negative-remittance-both",
+      "rule": 7,
+      "expected": "FAIL",
+      "files": [
+        "vectors/r07-negative-remittance-both.xml"
+      ],
+      "target_failure": "REMITTANCE_STRUCTURED_AND_UNSTRUCTURED",
+      "note": "The base schema permits Ustrd and Strd together; only the usage-guideline mutual exclusion is broken.",
+      "file_sha256": {
+        "vectors/r07-negative-remittance-both.xml": "7db97c11d80f81977a97d113655f8ce8dd5acfa13622671de5818aa2790cd83b"
+      },
+      "case_sha256": "e02ced382febf74deec84099b4449ece0b7dcf6ff8f63fa116c24d0089933421"
+    },
+    {
+      "id": "r08-positive-single-transaction",
+      "rule": 8,
+      "expected": "PASS",
+      "files": [
+        "vectors/r08-positive-single-transaction.xml"
+      ],
+      "target_failure": null,
+      "note": "NbOfTxs is 1 and exactly one CreditTransferTransactionInformation is present.",
+      "file_sha256": {
+        "vectors/r08-positive-single-transaction.xml": "f8bc66dc849360af2e896d92d12752463c9573f9a6e0293b4b6af70554758641"
+      },
+      "case_sha256": "5b61f5a6a6d6718c1e8e3816ed0cf5531712ff9332e2f15c8d77b84bfecb2c1a"
+    },
+    {
+      "id": "r08-negative-two-transactions",
+      "rule": 8,
+      "expected": "FAIL",
+      "files": [
+        "vectors/r08-negative-two-transactions.xml"
+      ],
+      "target_failure": "SINGLE_TRANSACTION_ONLY",
+      "note": "A real batched message: NbOfTxs is 2 and two complete CreditTransferTransactionInformation blocks are present, not merely a changed counter. Multi-transaction construction is legal in the base message.",
+      "file_sha256": {
+        "vectors/r08-negative-two-transactions.xml": "e54675ac641d0555bc90770750b25e1ada74f78587ba6af46be88cbe03224121"
+      },
+      "case_sha256": "533bf2f72c42ff42d54ca5a0855aed86ac4d92e169648f7b5e7b1a9cb0a511a7"
+    },
+    {
+      "id": "r09-positive-endtoendid-notprovided",
+      "rule": 9,
+      "expected": "PASS",
+      "files": [
+        "vectors/r09-positive-endtoendid-notprovided.xml"
+      ],
+      "target_failure": null,
+      "note": "The debtor gave no reference, so EndToEndId carries the standardised NOTPROVIDED value.",
+      "file_sha256": {
+        "vectors/r09-positive-endtoendid-notprovided.xml": "be23193cbfd862b8c8a3ee8bacd60483e9eb288723ea77187d5b7a5b468ac25b"
+      },
+      "case_sha256": "7f1955045541c26f1fc23f4af34737701b55cb8c273436645b6160a47ee34f01"
+    },
+    {
+      "id": "r09-negative-endtoendid-missing",
+      "rule": 9,
+      "expected": "FAIL",
+      "files": [
+        "vectors/r09-negative-endtoendid-missing.xml"
+      ],
+      "target_failure": "END_TO_END_ID_MISSING",
+      "note": "Not a usage-guideline-only failure: EndToEndId is mandatory in the base pacs.008 structure as well, so this case would also fail base XSD validation if it were run.",
+      "file_sha256": {
+        "vectors/r09-negative-endtoendid-missing.xml": "907060eb4a39d2217c4945616a505a47046269eab9704b3ded1d639c3eeb115e"
+      },
+      "case_sha256": "f9b880fece7b97ba34c2e5f61946108d3f7cb21a0e8c75a41d9b002bca6c859b"
+    },
+    {
+      "id": "r09-negative-endtoendid-empty",
+      "rule": 9,
+      "expected": "FAIL",
+      "files": [
+        "vectors/r09-negative-endtoendid-empty.xml"
+      ],
+      "target_failure": "END_TO_END_ID_EMPTY",
+      "note": "Not a usage-guideline-only failure: an empty EndToEndId also breaks the base minimum-length text type, so this case would also fail base XSD validation if it were run.",
+      "file_sha256": {
+        "vectors/r09-negative-endtoendid-empty.xml": "81be1e6822b1a048b43c2e60817d332d7d66682af352d7bd572d0654a996a54d"
+      },
+      "case_sha256": "528740048206b75854d5840055063143c4acf8f1bcd25254f29c70fa6d709de5"
+    },
+    {
+      "id": "r10-positive-character-sets",
+      "rule": 10,
+      "expected": "PASS",
+      "files": [
+        "vectors/r10-positive-character-sets.xml"
+      ],
+      "target_failure": null,
+      "note": "References stay inside FIN X, while the creditor name uses & and the unstructured remittance uses #, _ and @, which the extended set allows in those contexts.",
+      "file_sha256": {
+        "vectors/r10-positive-character-sets.xml": "d201a7c702a273d2081bb7c448d8a3286429cfd7fe5f5db507eac7e3c0d58473"
+      },
+      "case_sha256": "9a03bd5610a331bb47295719e62f7c25ad66346bc85881a8b66ce2db2a99d5d2"
+    },
+    {
+      "id": "r10-negative-reference-extended-characters",
+      "rule": 10,
+      "expected": "FAIL",
+      "files": [
+        "vectors/r10-negative-reference-extended-characters.xml"
+      ],
+      "target_failure": "FIN_X_CHARACTER_NOT_ALLOWED",
+      "note": "EndToEndId carries # and _, legal in a name or remittance text but outside the FIN X set that governs references. The permissive base text type accepts them.",
+      "file_sha256": {
+        "vectors/r10-negative-reference-extended-characters.xml": "b54f95646974f7dbe80d68a10e5463eef0c45fbf0d633b6dbfde2202ab746483"
+      },
+      "case_sha256": "7de8f9a1565a8b8ef3158ea84340288ac74e5d2ae25b5854943936e48610ec8c"
+    }
+  ]
+}
